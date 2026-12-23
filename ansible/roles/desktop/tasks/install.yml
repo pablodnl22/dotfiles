@@ -40,12 +40,18 @@
     - "{{ ansible_env.HOME }}/.local/opt"
     - "{{ ansible_env.HOME }}/.local/bin"
 
+- name: Download scrcpy release
+  get_url:
+    url: https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz
+    dest: "{{ ansible_env.HOME }}/.local/opt/scrcpy-linux-x86_64-v5.1.tar.gz"
+    checksum: sha256:2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e
+    mode: '0644'
+
 - name: Install scrcpy release
   unarchive:
-    src: https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz
+    src: "{{ ansible_env.HOME }}/.local/opt/scrcpy-linux-x86_64-v5.1.tar.gz"
     dest: "{{ ansible_env.HOME }}/.local/opt"
     remote_src: true
-    checksum: sha256:2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e
     creates: "{{ ansible_env.HOME }}/.local/opt/scrcpy-linux-x86_64-v5.1/scrcpy"
 
 - name: Link scrcpy into ~/.local/bin
