@@ -178,3 +178,7 @@ export PATH=/home/ptorres/.opencode/bin:$PATH
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 alias shot='flameshot gui -p "$PWD"'
+
+# Claude Code with the personal account (separate config dir, so separate login/history).
+# First run: `claudep` then /login with the personal account.
+alias claudep='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude'
