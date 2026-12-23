@@ -50,7 +50,7 @@ installable on a fresh machine with a single Ansible playbook.
 | 🧩 Multiplexer | **tmux** | Sessions, panes, custom keybindings |
 | 📁 File manager | **yazi** | Fast terminal file browser |
 | 🚀 Drop-down terminal | **raise-terminal** | Quake-style toggle utility |
-| 🔧 Scripts | `scripts/` | `pretty-diff`, `projects`, `rofi-thunar`, `tmux-rename`, `tmux-windownizer` |
+| 🔧 Scripts | `scripts/` | `android-emulator`, `pretty-diff`, `projects`, `rofi-thunar`, `tmux-rename`, `tmux-windownizer` |
 
 Plus terminal color themes and a few quality-of-life helper scripts.
 

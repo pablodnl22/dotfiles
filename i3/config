@@ -237,6 +237,11 @@ bindsym $mod+r mode "resize"
 for_window [class="Pavucontrol"] floating enable
 for_window [title="Volume Control"] floating enable
 
+# The Android emulator's own window is a fixed-size phone frame: tiling breaks it.
+# Prefer scripts/android-emulator (headless + scrcpy); this is the fallback.
+for_window [class="Emulator"] floating enable
+for_window [title="^Android Emulator.*"] floating enable
+
 focus_follows_mouse no
 focus_on_window_activation smart
 

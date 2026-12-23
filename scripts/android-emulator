@@ -1,0 +1,33 @@
+#!/bin/bash
+# Boot an Android emulator headless and mirror it with scrcpy.
+# The emulator's own Qt window fights with i3 (fixed-size frame, side toolbar);
+# scrcpy is an ordinary resizable window that tiles fine.
+#
+# usage: android-emulator [avd-name]   (default: phone)
+#        android-emulator --stop       (kill the emulator)
+
+set -euo pipefail
+
+SDK="${ANDROID_HOME:-$HOME/sdk/android}"
+AVD="${1:-phone}"
+export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
+# scrcpy ships its own adb; use the SDK one so two adb servers do not fight.
+export ADB="$SDK/platform-tools/adb"
+
+if [ "$AVD" = "--stop" ]; then
+  adb emu kill 2>/dev/null || true
+  exit 0
+fi
+
+command -v scrcpy >/dev/null || { echo "scrcpy missing (apt ships 1.25, too old for Android 16: install >= 3.x, see ansible role desktop)" >&2; exit 1; }
+
+if ! adb devices | grep -q '^emulator-.*device$'; then
+  echo "Booting AVD '$AVD' (headless)..."
+  nohup emulator -avd "$AVD" -no-window -no-audio -no-boot-anim -no-snapshot-save -gpu host \
+    >"${TMPDIR:-/tmp}/android-emulator.log" 2>&1 &
+  adb wait-for-device
+  until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 2; done
+fi
+
+echo "Booted. Mirroring with scrcpy (flutter run -d emulator-5554 works as usual)."
+exec scrcpy --window-title "Android emulator" --stay-awake

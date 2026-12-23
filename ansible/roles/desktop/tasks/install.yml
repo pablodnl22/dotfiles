@@ -29,3 +29,27 @@
 
 - name: Install fzf
   command: "{{ ansible_env.HOME }}/.fzf/install --all --no-update-rc"
+
+# apt ships scrcpy 1.25, which crashes against Android 16 (API 36): use the release build.
+- name: Create scrcpy directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ ansible_env.HOME }}/.local/opt"
+    - "{{ ansible_env.HOME }}/.local/bin"
+
+- name: Install scrcpy release
+  unarchive:
+    src: https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz
+    dest: "{{ ansible_env.HOME }}/.local/opt"
+    remote_src: true
+    checksum: sha256:2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e
+    creates: "{{ ansible_env.HOME }}/.local/opt/scrcpy-linux-x86_64-v5.1/scrcpy"
+
+- name: Link scrcpy into ~/.local/bin
+  file:
+    src: "{{ ansible_env.HOME }}/.local/opt/scrcpy-linux-x86_64-v5.1/scrcpy"
+    dest: "{{ ansible_env.HOME }}/.local/bin/scrcpy"
+    state: link
