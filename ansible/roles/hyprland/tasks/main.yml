@@ -18,12 +18,23 @@
     mode: '0755'
   loop:
     - "{{ config_dir }}/hypr"
+    - "{{ config_dir }}/waybar"
 
 - name: Copy Hyprland configuration
   copy:
     src: "{{ repo_dir }}/hyprland/hyprland.lua"
     dest: "{{ config_dir }}/hypr/hyprland.lua"
     backup: true
+
+- name: Copy Waybar configuration
+  copy:
+    src: "{{ repo_dir }}/hyprland/waybar/{{ item }}"
+    dest: "{{ config_dir }}/waybar/{{ item }}"
+    backup: true
+  loop:
+    - config.jsonc
+    - style.css
+    - power_menu.xml
 
 - name: Enable the login screen
   become: true
