@@ -1,93 +1,64 @@
-# Dotfiles Installation with Ansible
+# Installing with Ansible
 
-This directory contains Ansible playbooks to automate the installation of dotfiles on your system.
+Two desktops, one shared base. Run these on a fresh system, after cloning the repo.
 
-## Prerequisites
+| What you want | Command | Supported |
+|---|---|---|
+| Common tools + **i3** (X11) | `ansible-playbook playbooks/i3.yml -K` | Arch, Debian/Ubuntu |
+| Common tools + **Hyprland** (Wayland) | `ansible-playbook playbooks/hyprland.yml -K` | Arch |
+| Common tools only | `ansible-playbook playbooks/common.yml -K` | Arch, Debian/Ubuntu |
 
-- Ansible installed on your system
-  ```
-  # On Ubuntu/Debian
-  sudo apt install ansible
-  
-  # On Fedora/RHEL
-  sudo dnf install ansible
-  
-  # On Arch Linux
-  sudo pacman -S ansible
-  ```
+From the repository root the same are `make i3`, `make hyprland` and `make common`.
+Both desktops can live on one machine: run both, then pick the session on the login screen.
 
-## Usage
-
-### Shell Configurations
-
-To copy (not symlink) shell configuration files (.zshrc and .tmux.conf):
+## Bootstrap
 
 ```bash
-cd ansible
-ansible-playbook shell-configs.yml
+# Arch
+sudo pacman -S --needed ansible git make
+# Debian / Ubuntu
+sudo apt install ansible git make
 ```
 
-### Window Manager Environment
+`ansible` (not `ansible-core`) is needed for the pacman module.
 
-To install i3 window manager with polybar and picom configurations:
+## What each part installs
 
-```bash
-cd ansible
-ansible-playbook i3-config.yml
-```
+| Role (tag) | Part of | Contents |
+|---|---|---|
+| `apps` | common | Thunar as file manager, notifications, password dialog, audio tools, uv/uvx |
+| `shell` | common | zsh, oh-my-zsh and plugins, tmux and plugins, fzf, neovim, scripts |
+| `ssh` | common | OpenSSH, ssh-agent, KeePassXC, rclone |
+| `kitty` | common | kitty config, JetBrains Mono Nerd Font |
+| `yazi` | common | keymap (package on Arch only) |
+| `claude` | common | Claude Code settings (not Claude Code itself) |
+| `android` | common | scrcpy |
+| `docker` | common | Docker Engine, Compose, Buildx; adds you to the `docker` group (root-equivalent) |
+| `i3` | i3 | Xorg, i3, polybar, picom, rofi, feh, flameshot, raise-terminal, login screen |
+| `hyprland` | hyprland | Hyprland, waybar, dunst, hyprlauncher, wofi, audio, network, login screen |
 
-### Complete Installation
+Run only some parts with `--tags`, for example `--tags shell,kitty`.
+Preview changes with `--check --diff` (or `make check-i3`, `make check-hyprland`).
 
-To install all dotfiles (creates symlinks):
+## Manual steps
 
-```bash
-cd ansible
-ansible-playbook install.yml
-```
+- **Keyboard:** pick your layout in the OS installer so the login screen uses it.
+- **GPU drivers:** left to the OS installer.
+- **Debian:** install the JetBrains Mono Nerd Font and yazi by hand (not in apt).
+- **Login screen (Debian):** use the one your distribution ships.
+- **Power menu (i3):** works with plain rofi; see `i3/rofi/README.md` for the fancier menus.
 
-You can also install specific components using tags:
+## SSH keys with KeePass
 
-```bash
-# Install only zsh and tmux configs
-ansible-playbook install.yml --tags core
+1. `rclone config`: add a Google Drive remote named `gdrive`.
+2. `keepass-sync --resync` downloads the database to `~/KeePass` (folder `KeePass` on Drive; see the script to change it).
+3. Open it in KeePassXC. For each key, make an entry whose password is the key's passphrase, attach the private key, and in its **SSH Agent** tab select it and tick "add on unlock".
+4. Put your servers in `~/.ssh/config.local`.
 
-# Install only window manager configs (i3, picom, polybar)
-ansible-playbook install.yml --tags wm
-
-# Install only utilities
-ansible-playbook install.yml --tags utils
-```
-
-## What gets installed
-
-The main playbook performs the following:
-
-1. Creates necessary directories in your home folder
-2. Creates symlinks to configuration files:
-   - ZSH configuration (.zshrc)
-   - Tmux configuration (.tmux.conf)
-   - i3 window manager configuration
-   - picom compositor configuration
-   - polybar configuration
-   - raise-terminal configuration and desktop file
-3. Copies scripts to ~/bin (ensure this is in your PATH)
-
-Individual playbooks:
-- **shell-configs.yml**: Copies .zshrc and .tmux.conf to your home directory
-- **i3-config.yml**: Sets up a complete window manager environment:
-  - i3 window manager configuration and wallpaper
-  - polybar configuration for system status bar
-  - picom compositor for window effects
-
-## Configuration
-
-You can customize the installation by editing `group_vars/all.yml`:
-- Change installation paths
-- Toggle which components to install
-- Control whether to overwrite existing files
+Run `keepass-sync` after changing the database. It does not run automatically.
 
 ## Notes
 
-- For the main playbook, existing files will be overwritten with symlinks to this repository
-- For individual component playbooks, files are copied (changes to the originals won't affect your copies)
-- Make sure to keep this repository updated with any changes you make to your configuration 
+- Files are copied, not symlinked: edit them in this repository and run the playbook again.
+- `.zshrc`, `.tmux.conf`, window manager, rofi and Claude settings are backed up before being replaced.
+- `i3/hdmi-work-layout.sh` is specific to one laptop + monitor pair.

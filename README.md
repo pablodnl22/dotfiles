@@ -4,8 +4,8 @@
 
 **My Linux desktop, tuned to the keystroke.**
 
-A reproducible i3 setup — window manager, bar, compositor, terminal, shell and editor —
-installable on a fresh machine with a single Ansible playbook.
+A reproducible setup for two desktops, **i3** and **Hyprland**, sharing one shell and terminal base —
+installable on a fresh machine with Ansible.
 
 <img src="screenshots/desktop-1.webp" alt="i3 desktop" width="100%" />
 
@@ -39,47 +39,24 @@ installable on a fresh machine with a single Ansible playbook.
 
 ## 🧰 What's inside
 
-| Component | Tool | Role |
-|-----------|------|------|
-| 🪟 Window manager | **i3** | Tiling layout, keyboard-driven workspaces |
-| 📊 Status bar | **Polybar** | Workspaces, system stats, network, tray |
-| 🖼️ Compositor | **picom** | Transparency, blur, shadows |
-| 🐱 Terminal | **kitty** | GPU-accelerated, themed |
-| 🔍 Launcher | **rofi** | App launcher & menus — windows11-list-dark theme ([`rofi/`](rofi/)) |
-| 🐚 Shell | **zsh + oh-my-zsh** | Prompt, aliases, plugins |
-| 🧩 Multiplexer | **tmux** | Sessions, panes, custom keybindings |
-| 📁 File manager | **yazi** | Fast terminal file browser |
-| 🚀 Drop-down terminal | **raise-terminal** | Quake-style toggle utility |
-| 🔧 Scripts | `scripts/` | `android-emulator`, `pretty-diff`, `projects`, `rofi-thunar`, `tmux-rename`, `tmux-windownizer` |
-
-Plus terminal color themes and a few quality-of-life helper scripts.
+| Folder | Used by | Contents |
+|--------|---------|----------|
+| [`common/`](common/) | both | zsh + oh-my-zsh, tmux, kitty, yazi, Claude Code settings, scripts, terminal themes |
+| [`i3/`](i3/) | i3 (X11) | i3 config, Polybar, picom, rofi, raise-terminal |
+| [`hyprland/`](hyprland/) | Hyprland (Wayland) | Hyprland config with the same shortcuts as i3, on the Super key |
+| [`ansible/`](ansible/) | installer | `common.yml`, `i3.yml`, `hyprland.yml` |
 
 ---
 
 ## 🚀 Installation
 
-### Ansible (recommended)
-
-Provisions everything on a fresh machine:
-
 ```bash
-cd ansible
-ansible-playbook install.yml
+make i3          # shared tools + i3        (Arch, Debian/Ubuntu)
+make hyprland    # shared tools + Hyprland  (Arch)
+make common      # shared tools only
 ```
 
-See [`ansible/README.md`](ansible/README.md) for details and available tags.
-
-### Makefile (per-component)
-
-Prefer to install pieces individually:
-
-```bash
-make install                  # full setup
-make install-i3-config        # just i3
-make install-polybar-config   # just Polybar
-make install-raise-terminal   # drop-down terminal utility
-make install-check            # verify what's installed
-```
+Prerequisites and details are in [`ansible/README.md`](ansible/README.md).
 
 ---
 

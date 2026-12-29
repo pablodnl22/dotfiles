@@ -27,6 +27,8 @@ This folder only contains **my** customization, not the upstream collection:
 ```
 
 This will:
+The i3 playbook already does this. To install only rofi by hand:
+
 1. Install `rofi` (via apt) if it isn't already present.
 2. Back up any existing `~/.config/rofi/config.rasi`.
 3. Copy `config.rasi` → `~/.config/rofi/`.
