@@ -1,7 +1,6 @@
 ---
 apps_packages:
   Archlinux:
-    - thunar
     - xdg-utils
     - zenity
     - libnotify
@@ -9,7 +8,6 @@ apps_packages:
     - libpulse
     - uv
   Debian:
-    - thunar
     - xdg-utils
     - zenity
     - libnotify-bin

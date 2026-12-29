@@ -5,6 +5,7 @@ i3_packages:
     - xorg-xrandr
     - xorg-xinput
     - i3-wm
+    - thunar
     - picom
     - polybar
     - rofi
@@ -24,6 +25,7 @@ i3_packages:
     - x11-xserver-utils
     - xinput
     - i3
+    - thunar
     - picom
     - polybar
     - rofi

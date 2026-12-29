@@ -26,7 +26,7 @@ sudo apt install ansible git make
 
 | Role (tag) | Part of | Contents |
 |---|---|---|
-| `apps` | common | Thunar as file manager, notifications, password dialog, audio tools, uv/uvx |
+| `apps` | common | Notifications, password dialog, audio tools, uv/uvx |
 | `shell` | common | zsh, oh-my-zsh and plugins, tmux and plugins, fzf, neovim, scripts |
 | `ssh` | common | OpenSSH, ssh-agent, KeePassXC, rclone |
 | `kitty` | common | kitty config, JetBrains Mono Nerd Font |
@@ -34,8 +34,8 @@ sudo apt install ansible git make
 | `claude` | common | Claude Code settings (not Claude Code itself) |
 | `android` | common | scrcpy |
 | `docker` | common | Docker Engine, Compose, Buildx; adds you to the `docker` group (root-equivalent) |
-| `i3` | i3 | Xorg, i3, polybar, picom, rofi, feh, flameshot, raise-terminal, login screen |
-| `hyprland` | hyprland | Hyprland, waybar, dunst, hyprlauncher, wofi, audio, network, login screen |
+| `i3` | i3 | Xorg, i3, polybar, picom, rofi, Thunar, feh, flameshot, raise-terminal, login screen |
+| `hyprland` | hyprland | Hyprland, waybar, dunst, hyprlauncher, wofi, Dolphin, audio, network, login screen |
 
 Run only some parts with `--tags`, for example `--tags shell,kitty`.
 Preview changes with `--check --diff` (or `make check-i3`, `make check-hyprland`).

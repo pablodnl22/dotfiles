@@ -11,6 +11,10 @@
     state: present
   tags: packages
 
+- name: Make Dolphin the default file manager
+  command: xdg-mime default org.kde.dolphin.desktop inode/directory application/x-gnome-saved-search
+  changed_when: false
+
 - name: Ensure directories exist
   file:
     path: "{{ item }}"

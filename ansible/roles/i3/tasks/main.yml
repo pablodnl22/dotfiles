@@ -6,6 +6,10 @@
     state: present
   tags: packages
 
+- name: Make Thunar the default file manager
+  command: xdg-mime default thunar.desktop inode/directory application/x-gnome-saved-search
+  changed_when: false
+
 - name: Ensure directories exist
   file:
     path: "{{ item }}"
