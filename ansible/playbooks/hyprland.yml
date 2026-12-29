@@ -1,0 +1,8 @@
+---
+# Common setup plus the Hyprland desktop (Wayland).
+- import_playbook: common.yml
+
+- name: Hyprland desktop (Wayland)
+  hosts: localhost
+  roles:
+    - { role: hyprland, tags: [hyprland] }

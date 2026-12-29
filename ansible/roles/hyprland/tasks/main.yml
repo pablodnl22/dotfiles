@@ -1,0 +1,33 @@
+---
+- name: Hyprland is only set up on Arch
+  assert:
+    that: ansible_facts.os_family == 'Archlinux'
+    fail_msg: Use playbooks/i3.yml on this distribution.
+
+- name: Install hyprland packages
+  become: true
+  package:
+    name: "{{ hyprland_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ config_dir }}/hypr"
+
+- name: Copy Hyprland configuration
+  copy:
+    src: "{{ repo_dir }}/hyprland/hyprland.lua"
+    dest: "{{ config_dir }}/hypr/hyprland.lua"
+    backup: true
+
+- name: Enable the login screen
+  become: true
+  systemd:
+    name: sddm
+    enabled: true
+  tags: [packages, system]
