@@ -1,5 +1,6 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -118,7 +119,8 @@ zle -N bring_to_foreground
 bindkey '^F' bring_to_foreground
 
 alias gfom="git fetch origin master:master"
-alias bat="batcat"
+# Debian ships bat as batcat
+command -v batcat >/dev/null && alias bat="batcat"
 
 alias vimotion="cd ~/Documentos/vimotion && nvim"
 
@@ -156,7 +158,7 @@ fpath+=~/.zfunc
 fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 # pnpm
-export PNPM_HOME="/home/ptorres/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -173,11 +175,20 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # opencode
-export PATH=/home/ptorres/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf: git install (Debian) or distro package (Arch)
+if [ -f ~/.fzf.zsh ]; then
+  source ~/.fzf.zsh
+elif command -v fzf >/dev/null; then
+  source <(fzf --zsh)
+fi
 
-alias shot='flameshot gui -p "$PWD"'
+if [ -n "$WAYLAND_DISPLAY" ]; then
+  alias shot='grim -g "$(slurp)" "$PWD/$(date +%Y%m%d-%H%M%S).png"'
+else
+  alias shot='flameshot gui -p "$PWD"'
+fi
 
 # Claude Code with the personal account (separate config dir, so separate login/history).
 # First run: `claudep` then /login with the personal account.

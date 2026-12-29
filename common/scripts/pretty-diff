@@ -13,6 +13,6 @@ git -c color.status=always status --short |
   cut -c4- |
   sed 's/.* -> //' |
   tr -d '\n' |
-  xclip -se c -i
+  if [ -n "$WAYLAND_DISPLAY" ]; then wl-copy; else xclip -se c -i; fi
 	
 

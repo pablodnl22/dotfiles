@@ -1,6 +1,6 @@
 #!/bin/bash
 
-project_dir=$(~/dotfiles/scripts/projects)
+project_dir=$(projects)
 if [ ! -d "$project_dir" ]; then
     echo "No projects directory found"
     exit 1

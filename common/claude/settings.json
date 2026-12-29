@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "notify-send -u low \"Claude Code\" \"Ready for input\" && paplay /usr/share/sounds/gnome/default/alerts/click.ogg"
+            "command": "notify-send -u low \"Claude Code\" \"Ready for input\" && paplay /usr/share/sounds/gnome/default/alerts/click.ogg 2>/dev/null || true"
           },
           {
             "type": "command",
