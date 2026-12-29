@@ -1,0 +1,6 @@
+#!/bin/sh
+# Password helper for `sudo -A` (set SUDO_ASKPASS to this file).
+# Uses the copy saved in RAM if there is one, otherwise shows a dialog.
+cache="${XDG_RUNTIME_DIR:?}/sudo-pass"
+[ -r "$cache" ] && exec cat "$cache"
+exec zenity --password --title="sudo password"

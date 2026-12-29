@@ -1,0 +1,10 @@
+#!/bin/sh
+# Ask for the sudo password, check it, keep it in RAM until logout/reboot.
+# Forget it with: sudo-remember --forget
+cache="${XDG_RUNTIME_DIR:?}/sudo-pass"
+rm -f "$cache"
+[ "$1" = "--forget" ] && { echo "forgotten"; exit 0; }
+pass=$(zenity --password --title="Save sudo password for this session") || { echo "cancelled"; exit 1; }
+printf '%s\n' "$pass" | sudo -k -S -p '' true 2>/dev/null || { echo "wrong password, not saved"; exit 1; }
+(umask 077; printf '%s\n' "$pass" > "$cache")
+echo "saved"
