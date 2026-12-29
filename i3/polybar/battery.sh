@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# No battery (desktop PC): show nothing
+[[ -r /sys/class/power_supply/BAT0/capacity ]] || exit 0
+
 capacity=$(cat /sys/class/power_supply/BAT0/capacity)
 status=$(cat /sys/class/power_supply/BAT0/status)
 

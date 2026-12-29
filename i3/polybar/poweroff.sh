@@ -16,6 +16,16 @@ fi
 
 # On click? Switch to red and launch the menu
 echo "$ACTIVE" > "$ICON_FILE"
-~/.config/rofi/powermenu/type-6/powermenu.sh
+menu=~/.config/rofi/powermenu/type-6/powermenu.sh
+if [[ -x "$menu" ]]; then
+  "$menu"  # adi1090x menus, if installed (see i3/rofi/README.md)
+else
+  case $(printf 'Suspend\nReboot\nShutdown\nLogout' | rofi -dmenu -i -p Power) in
+    Suspend) systemctl suspend ;;
+    Reboot) systemctl reboot ;;
+    Shutdown) systemctl poweroff ;;
+    Logout) i3-msg exit ;;
+  esac
+fi
 echo "$NORMAL" > "$ICON_FILE"
 

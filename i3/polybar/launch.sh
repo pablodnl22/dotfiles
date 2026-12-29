@@ -32,6 +32,7 @@ elif [[ -n "$HDMI_MON" || -n "$EDP_MON" ]]; then
   echo "Launching polybar on single monitor: $SINGLE_MON (main)"
   MONITOR=$SINGLE_MON polybar main --config="$CONFIG" &
 else
-  echo "No HDMI or eDP monitors detected. Polybar not launched."
+  # Desktop PCs (DisplayPort, DVI...): bar on the first connected monitor
+  MONITOR=${MONITORS[0]} polybar main --config="$CONFIG" &
 fi
 
