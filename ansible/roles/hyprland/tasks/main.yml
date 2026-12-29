@@ -26,6 +26,12 @@
     dest: "{{ config_dir }}/hypr/hyprland.lua"
     backup: true
 
+- name: Copy Hyprlauncher configuration
+  copy:
+    src: "{{ repo_dir }}/hyprland/hyprlauncher.conf"
+    dest: "{{ config_dir }}/hypr/hyprlauncher.conf"
+    backup: true
+
 - name: Copy Waybar configuration
   copy:
     src: "{{ repo_dir }}/hyprland/waybar/{{ item }}"
