@@ -1,0 +1,4 @@
+---
+ssh_packages:
+  Archlinux: [openssh, keepassxc, rclone]
+  Debian: [openssh-client, keepassxc, rclone]

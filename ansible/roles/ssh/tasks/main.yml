@@ -1,0 +1,48 @@
+---
+# SSH keys live inside the KeePass database: KeePassXC loads them into
+# ssh-agent while it is unlocked. No private keys are stored in this repo.
+- name: Install ssh packages
+  become: true
+  package:
+    name: "{{ ssh_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Ensure directories exist
+  file:
+    path: "{{ home_dir }}/{{ item.path }}"
+    state: directory
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: .ssh, mode: '0700' }
+    - { path: KeePass, mode: '0700' }
+    - { path: .config/keepassxc, mode: '0755' }
+
+# `force: false`: never overwrite files you have since edited
+- name: Create ssh config
+  copy:
+    src: "{{ repo_dir }}/common/ssh/config"
+    dest: "{{ home_dir }}/.ssh/config"
+    mode: '0600'
+    force: false
+
+- name: Enable KeePassXC's SSH agent integration
+  copy:
+    src: "{{ repo_dir }}/common/ssh/keepassxc.ini"
+    dest: "{{ config_dir }}/keepassxc/keepassxc.ini"
+    force: false
+
+- name: Point the session at ssh-agent
+  copy:
+    src: "{{ repo_dir }}/common/zsh/.zprofile"
+    dest: "{{ home_dir }}/.zprofile"
+    backup: true
+
+- name: Enable ssh-agent
+  systemd:
+    name: ssh-agent.socket
+    scope: user
+    enabled: true
+    state: started
+  when: ansible_facts.os_family == 'Archlinux'
+  tags: system

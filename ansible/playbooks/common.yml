@@ -13,6 +13,7 @@
     - { role: apps, tags: [apps] }
     - { role: shell, tags: [shell] }
     - { role: kitty, tags: [kitty] }
+    - { role: ssh, tags: [ssh] }
     - { role: yazi, tags: [yazi] }
     - { role: claude, tags: [claude] }
     - { role: android, tags: [android] }

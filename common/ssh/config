@@ -1,0 +1,10 @@
+# Server addresses and users go in ~/.ssh/config.local (not in the repo).
+Include ~/.ssh/config.local
+
+Host github.com
+    User git
+
+# Example for config.local:
+#   Host vps
+#       HostName 203.0.113.10
+#       User deploy

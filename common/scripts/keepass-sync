@@ -1,0 +1,8 @@
+#!/bin/sh
+# Two-way sync of the KeePass database(s) in ~/KeePass with Google Drive.
+# Setup once:  rclone config          (create a "drive" remote named gdrive)
+# First run:   keepass-sync --resync  (Drive wins if both sides have the file)
+# Afterwards:  keepass-sync
+# Another Drive folder: KEEPASS_REMOTE="gdrive:My/Folder" keepass-sync
+remote="${KEEPASS_REMOTE:-gdrive:KeePass}"
+exec rclone bisync "$remote" "$HOME/KeePass" --filter "+ *.kdbx" --filter "- *" --verbose "$@"
