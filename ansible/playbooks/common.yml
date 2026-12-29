@@ -17,3 +17,4 @@
     - { role: yazi, tags: [yazi] }
     - { role: claude, tags: [claude] }
     - { role: android, tags: [android] }
+    - { role: docker, tags: [docker] }

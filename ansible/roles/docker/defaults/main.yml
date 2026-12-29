@@ -1,0 +1,13 @@
+---
+docker_packages:
+  Archlinux:
+    - docker
+    - docker-compose
+    - docker-buildx
+  Debian:
+    - docker.io
+    - docker-compose
+  Ubuntu:
+    - docker.io
+    - docker-compose-v2
+    - docker-buildx
