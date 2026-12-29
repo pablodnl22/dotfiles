@@ -1,2 +1,100 @@
 ---
-- import_tasks: config.yml
+- name: Install i3 packages
+  become: true
+  package:
+    name: "{{ i3_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ config_dir }}/i3"
+    - "{{ config_dir }}/polybar"
+    - "{{ config_dir }}/picom"
+    - "{{ config_dir }}/rofi"
+    - "{{ config_dir }}/raise-terminal"
+    - "{{ home_dir }}/.local/bin"
+    - "{{ home_dir }}/.screenlayout"
+    - "{{ home_dir }}/.local/share/rofi/themes"
+    - "{{ home_dir }}/.local/share/applications"
+
+- name: Copy i3 configuration
+  copy:
+    src: "{{ repo_dir }}/i3/config"
+    dest: "{{ config_dir }}/i3/config"
+    backup: true
+
+- name: Copy i3 helper scripts
+  copy:
+    src: "{{ repo_dir }}/i3/{{ item }}"
+    dest: "{{ config_dir }}/i3/{{ item }}"
+    mode: '0755'
+  loop: [touchpad.sh, focus-urgent.sh, hdmi-check.sh]
+
+- name: Copy monitor layout
+  copy:
+    src: "{{ repo_dir }}/i3/hdmi-work-layout.sh"
+    dest: "{{ home_dir }}/.screenlayout/hdmi-work-layout.sh"
+    mode: '0755'
+
+- name: Copy wallpaper
+  copy:
+    src: "{{ repo_dir }}/i3/wallpaper2.png"
+    dest: "{{ config_dir }}/i3/wallpaper2.png"
+
+- name: Copy polybar configuration
+  copy:
+    src: "{{ repo_dir }}/i3/polybar/config.ini"
+    dest: "{{ config_dir }}/polybar/config.ini"
+
+- name: Copy polybar scripts
+  copy:
+    src: "{{ repo_dir }}/i3/polybar/{{ item }}"
+    dest: "{{ config_dir }}/polybar/{{ item }}"
+    mode: '0755'
+  loop: [launch.sh, battery.sh, temperature.sh, poweroff.sh]
+
+- name: Copy picom configuration
+  copy:
+    src: "{{ repo_dir }}/i3/picom/picom.conf"
+    dest: "{{ config_dir }}/picom/picom.conf"
+
+- name: Copy rofi configuration
+  copy:
+    src: "{{ repo_dir }}/i3/rofi/config.rasi"
+    dest: "{{ config_dir }}/rofi/config.rasi"
+    backup: true
+
+- name: Copy rofi theme
+  copy:
+    src: "{{ repo_dir }}/i3/rofi/windows11-list-dark.rasi"
+    dest: "{{ home_dir }}/.local/share/rofi/themes/windows11-list-dark.rasi"
+
+- name: Copy X11 scripts
+  copy:
+    src: "{{ repo_dir }}/i3/scripts/"
+    dest: "{{ home_dir }}/.local/bin/"
+    mode: '0755'
+
+- name: Copy raise-terminal script
+  copy:
+    src: "{{ repo_dir }}/i3/raise-terminal/raiseterminal.sh"
+    dest: "{{ config_dir }}/raise-terminal/raiseterminal.sh"
+    mode: '0755'
+
+- name: Copy raise-terminal launcher
+  copy:
+    src: "{{ repo_dir }}/i3/raise-terminal/raise-terminal.desktop"
+    dest: "{{ home_dir }}/.local/share/applications/raise-terminal.desktop"
+
+- name: Enable the login screen (Arch)
+  become: true
+  systemd:
+    name: sddm
+    enabled: true
+  when: ansible_facts.os_family == 'Archlinux'
+  tags: [packages, system]

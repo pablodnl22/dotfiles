@@ -1,0 +1,19 @@
+---
+- name: Install apps packages
+  become: true
+  package:
+    name: "{{ apps_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Make Thunar the default file manager
+  command: xdg-mime default thunar.desktop inode/directory application/x-gnome-saved-search
+  changed_when: false
+
+# uv is not in apt: use the official installer
+- name: Install uv and uvx (Debian)
+  shell: curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+  args:
+    creates: "{{ home_dir }}/.local/bin/uvx"
+  when: ansible_facts.os_family == 'Debian'
+  tags: packages

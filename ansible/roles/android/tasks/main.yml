@@ -1,0 +1,32 @@
+---
+# apt ships scrcpy 1.25, which crashes against Android 16 (API 36): use the release build.
+- name: Create scrcpy directories
+  file:
+    path: "{{ home_dir }}/.local/{{ item }}"
+    state: directory
+    mode: '0755'
+  loop: [opt, bin]
+
+- name: Download scrcpy release
+  get_url:
+    url: https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz
+    dest: "{{ home_dir }}/.local/opt/scrcpy-linux-x86_64-v5.1.tar.gz"
+    checksum: sha256:2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e
+    mode: '0644'
+  when: not ansible_check_mode
+
+- name: Install scrcpy release
+  unarchive:
+    src: "{{ home_dir }}/.local/opt/scrcpy-linux-x86_64-v5.1.tar.gz"
+    dest: "{{ home_dir }}/.local/opt"
+    remote_src: true
+    creates: "{{ home_dir }}/.local/opt/scrcpy-linux-x86_64-v5.1/scrcpy"
+  when: not ansible_check_mode
+
+- name: Link scrcpy into ~/.local/bin
+  file:
+    src: "{{ home_dir }}/.local/opt/scrcpy-linux-x86_64-v5.1/scrcpy"
+    dest: "{{ home_dir }}/.local/bin/scrcpy"
+    state: link
+    force: true
+  when: not ansible_check_mode

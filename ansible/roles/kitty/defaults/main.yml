@@ -1,0 +1,7 @@
+---
+kitty_packages:
+  Archlinux:
+    - kitty
+    - ttf-jetbrains-mono-nerd
+  Debian:
+    - kitty

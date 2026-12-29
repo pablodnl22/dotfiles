@@ -1,0 +1,6 @@
+---
+yazi_packages:
+  Archlinux:
+    - yazi
+    - grim
+    - slurp

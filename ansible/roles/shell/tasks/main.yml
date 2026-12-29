@@ -1,2 +1,79 @@
 ---
-- import_tasks: config.yml
+- name: Install shell packages
+  become: true
+  package:
+    name: "{{ shell_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Clone oh-my-zsh, plugins and tmux plugin manager
+  git:
+    repo: "https://github.com/{{ item.repo }}.git"
+    dest: "{{ home_dir }}/{{ item.dest }}"
+    depth: 1
+    update: false
+  loop:
+    - { repo: ohmyzsh/ohmyzsh, dest: .oh-my-zsh }
+    - { repo: zsh-users/zsh-autosuggestions, dest: .oh-my-zsh/custom/plugins/zsh-autosuggestions }
+    - { repo: zsh-users/zsh-syntax-highlighting, dest: .oh-my-zsh/custom/plugins/zsh-syntax-highlighting }
+    - { repo: tmux-plugins/tpm, dest: .tmux/plugins/tpm }
+
+# Debian's fzf is too old for `fzf --zsh`
+- name: Install fzf from git (Debian)
+  when: ansible_facts.os_family == 'Debian'
+  block:
+    - git:
+        repo: https://github.com/junegunn/fzf.git
+        dest: "{{ home_dir }}/.fzf"
+        depth: 1
+        update: false
+    - command: "{{ home_dir }}/.fzf/install --all --no-update-rc"
+      args:
+        creates: "{{ home_dir }}/.fzf.zsh"
+
+- name: Set zsh as the default shell
+  become: true
+  user:
+    name: "{{ ansible_facts.user_id }}"
+    shell: /usr/bin/zsh
+  tags: system
+
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ home_dir }}/.local/bin"
+    - "{{ home_dir }}/.oh-my-zsh/custom/themes"
+    - "{{ home_dir }}/Projects/work"
+    - "{{ home_dir }}/Projects/pablodnl"
+    - "{{ home_dir }}/Projects/source"
+
+- name: Copy zsh configuration
+  copy:
+    src: "{{ repo_dir }}/common/zsh/.zshrc"
+    dest: "{{ home_dir }}/.zshrc"
+    backup: true
+
+- name: Copy oh-my-zsh theme
+  copy:
+    src: "{{ repo_dir }}/common/zsh/custom-gnzh.zsh-theme"
+    dest: "{{ home_dir }}/.oh-my-zsh/custom/themes/custom-gnzh.zsh-theme"
+
+- name: Copy tmux configuration
+  copy:
+    src: "{{ repo_dir }}/common/tmux/tmux.conf"
+    dest: "{{ home_dir }}/.tmux.conf"
+    backup: true
+
+- name: Copy common scripts
+  copy:
+    src: "{{ repo_dir }}/common/scripts/"
+    dest: "{{ home_dir }}/.local/bin/"
+    mode: '0755'
+
+- name: Install tmux plugins
+  command: "{{ home_dir }}/.tmux/plugins/tpm/bin/install_plugins"
+  register: tpm
+  changed_when: "'download success' in tpm.stdout"

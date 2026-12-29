@@ -1,2 +1,21 @@
 ---
-- import_tasks: config.yml
+- name: Install yazi packages
+  become: true
+  package:
+    name: "{{ yazi_packages[ansible_facts.os_family] }}"
+    state: present
+  when: ansible_facts.os_family == 'Archlinux'  # not packaged by Debian
+  tags: packages
+
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ config_dir }}/yazi"
+
+- name: Copy yazi keymap
+  copy:
+    src: "{{ repo_dir }}/common/yazi/keymap.toml"
+    dest: "{{ config_dir }}/yazi/keymap.toml"

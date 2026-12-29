@@ -1,0 +1,4 @@
+---
+home_dir: "{{ lookup('env', 'HOME') }}"
+config_dir: "{{ home_dir }}/.config"
+repo_dir: "{{ playbook_dir }}/../.."

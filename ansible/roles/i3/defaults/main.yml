@@ -1,0 +1,38 @@
+---
+i3_packages:
+  Archlinux:
+    - xorg-server
+    - xorg-xrandr
+    - xorg-xinput
+    - i3-wm
+    - picom
+    - polybar
+    - rofi
+    - feh
+    - flameshot
+    - xdotool
+    - arandr
+    - lxappearance
+    - brightnessctl
+    - network-manager-applet
+    - papirus-icon-theme
+    - ttf-roboto
+    - ttf-jetbrains-mono-nerd
+    - sddm
+  Debian:
+    - xorg
+    - x11-xserver-utils
+    - xinput
+    - i3
+    - picom
+    - polybar
+    - rofi
+    - feh
+    - flameshot
+    - xdotool
+    - arandr
+    - lxappearance
+    - brightnessctl
+    - network-manager-gnome
+    - papirus-icon-theme
+    - fonts-roboto

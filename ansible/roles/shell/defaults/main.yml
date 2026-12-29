@@ -1,0 +1,25 @@
+---
+shell_packages:
+  Archlinux:
+    - zsh
+    - make
+    - git
+    - tmux
+    - fzf
+    - neovim
+    - ripgrep
+    - jq
+    - curl
+    - wl-clipboard
+    - xclip
+  Debian:
+    - zsh
+    - make
+    - git
+    - tmux
+    - neovim
+    - ripgrep
+    - jq
+    - curl
+    - wl-clipboard
+    - xclip

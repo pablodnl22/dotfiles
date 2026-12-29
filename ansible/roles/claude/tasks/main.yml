@@ -1,2 +1,28 @@
 ---
-- import_tasks: config.yml
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ home_dir }}/.claude"
+
+- name: Copy Claude Code settings
+  copy:
+    src: "{{ repo_dir }}/common/claude/settings.json"
+    dest: "{{ home_dir }}/.claude/settings.json"
+    backup: true
+
+# Personal account profile, launched via the `claudep` alias (CLAUDE_CONFIG_DIR).
+# Login/credentials stay in this dir, only the shared settings are copied.
+- name: Ensure personal Claude config directory exists
+  file:
+    path: "{{ home_dir }}/.claude-personal"
+    state: directory
+    mode: '0700'
+
+- name: Copy Claude Code settings to personal profile
+  copy:
+    src: "{{ repo_dir }}/common/claude/settings.json"
+    dest: "{{ home_dir }}/.claude-personal/settings.json"
+    backup: true

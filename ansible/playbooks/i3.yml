@@ -1,0 +1,8 @@
+---
+# Common setup plus the i3 desktop (X11).
+- import_playbook: common.yml
+
+- name: i3 desktop (X11)
+  hosts: localhost
+  roles:
+    - { role: i3, tags: [i3] }

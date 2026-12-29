@@ -1,0 +1,18 @@
+---
+# Everything shared by both desktops.
+- name: Common setup
+  hosts: localhost
+  pre_tasks:
+    - name: Refresh the apt cache
+      become: true
+      apt:
+        update_cache: true
+      when: ansible_facts.os_family == 'Debian'
+      tags: [always, packages]
+  roles:
+    - { role: apps, tags: [apps] }
+    - { role: shell, tags: [shell] }
+    - { role: kitty, tags: [kitty] }
+    - { role: yazi, tags: [yazi] }
+    - { role: claude, tags: [claude] }
+    - { role: android, tags: [android] }

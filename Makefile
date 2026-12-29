@@ -1,23 +1,19 @@
-uninstall-raise-terminal:
-	@echo "Uninstalling raise-terminal..."
-	rm -rf ~/.config/raise-terminal
-	@echo "Removing .desktop file from ~/.local/share/applications"
-	rm -f ~/.local/share/applications/raise-terminal.desktop
+PLAY = cd ansible && ansible-playbook
 
-install-raise-terminal: uninstall-raise-terminal
-	@echo "Installing raise-terminal..."
-	ln -sf $(shell pwd)/raise-terminal ~/.config/raise-terminal
-	@echo "Symlink .desktop file to ~/.local/share/applications"
-	ln -sf $(shell pwd)/raise-terminal/raise-terminal.desktop ~/.local/share/applications/raise-terminal.desktop
+.PHONY: common i3 hyprland check-common check-i3 check-hyprland
 
-install-check:
-	cd ansible && ansible-playbook playbooks/setup.yml --check -v -K
+# Shared tools only
+common:
+	$(PLAY) playbooks/common.yml -K
 
-install:
-	cd ansible && ansible-playbook playbooks/setup.yml -v -K
+# Shared tools + i3 (X11)
+i3:
+	$(PLAY) playbooks/i3.yml -K
 
-install-i3-config:
-	cd ansible && ansible-playbook playbooks/setup.yml -v --tags i3-config
+# Shared tools + Hyprland (Wayland, Arch only)
+hyprland:
+	$(PLAY) playbooks/hyprland.yml -K
 
-install-polybar-config:
-	cd ansible && ansible-playbook playbooks/setup.yml -v --tags polybar-config
+# Dry runs: show what would change
+check-common check-i3 check-hyprland: check-%:
+	$(PLAY) playbooks/$*.yml -K --check --diff

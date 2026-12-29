@@ -1,0 +1,18 @@
+---
+apps_packages:
+  Archlinux:
+    - thunar
+    - xdg-utils
+    - zenity
+    - libnotify
+    - pipewire-pulse
+    - libpulse
+    - uv
+  Debian:
+    - thunar
+    - xdg-utils
+    - zenity
+    - libnotify-bin
+    - pipewire-pulse
+    - pulseaudio-utils
+    - curl

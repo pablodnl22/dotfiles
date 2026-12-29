@@ -1,2 +1,0 @@
-- name: Make Thunar the default file manager
-  command: xdg-mime default thunar.desktop inode/directory application/x-gnome-saved-search

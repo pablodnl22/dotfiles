@@ -1,2 +1,20 @@
 ---
-- import_tasks: config.yml
+- name: Install kitty packages
+  become: true
+  package:
+    name: "{{ kitty_packages[ansible_facts.os_family] }}"
+    state: present
+  tags: packages
+
+- name: Ensure directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ config_dir }}/kitty"
+
+- name: Copy kitty configuration
+  copy:
+    src: "{{ repo_dir }}/common/kitty/"
+    dest: "{{ config_dir }}/kitty/"
